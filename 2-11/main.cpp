@@ -10,6 +10,7 @@
 
 using namespace std;
 
+<<<<<<< HEAD
 int invertir(int datos,int res){
 
     if(datos == 0) return res;
@@ -35,10 +36,51 @@ pair<int,int> resolver(int datos) {
     
 }
 
+=======
+// función que resuelve el problema
+
+
+int resolverNoFinal(int datos, int m) {
+    
+    int n = datos/10;
+    int mod = datos%10;
+
+   if(datos == 0){
+    return 0;
+   }
+
+    if(mod >= m){
+        int np= resolverNoFinal(n, mod);
+        return{np*10+mod};
+    }else{
+        return{resolverNoFinal(n,m)};
+    }
+}
+
+int resolverFinal(int datos, int m,int res, int p){
+
+    int n = datos/10;
+    int mod = datos%10;
+
+    if(datos == 0){
+    return res;
+   }
+
+    if(mod >= m){
+        return  resolverFinal(n, mod , res+mod*pow(10,p), p+1);;
+    }else{
+        return{resolverFinal(n,m,res,p)};
+    }
+}
+
+
+
+>>>>>>> e529904c35d65a76fd224d3edd178a9baf281f04
 // Resuelve un caso de prueba, leyendo de la entrada la
 // configuración, y escribiendo la respuesta
 void resuelveCaso() {
     // leer los datos de la entrada
+<<<<<<< HEAD
     
     int datos;
     cin >> datos;
@@ -47,6 +89,13 @@ void resuelveCaso() {
     // escribir sol
     cout << sol.first << endl;
     
+=======
+    int datos;
+    cin >> datos;
+    // escribir sol
+    
+    cout << resolverFinal(datos, datos%10,0, 0) << " " << resolverNoFinal(datos,-1) << endl;
+>>>>>>> e529904c35d65a76fd224d3edd178a9baf281f04
 }
 
 int main() {
